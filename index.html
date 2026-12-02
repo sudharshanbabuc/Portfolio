@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sudharshan Babu | Python Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#080c10;
+  --bg2:#0d1117;
+  --bg3:#111820;
+  --border:#1e2d3d;
+  --accent:#00d4ff;
+  --accent2:#7b61ff;
+  --accent3:#00ff9d;
+  --text:#e6edf3;
+  --muted:#8b949e;
+  --card:#0d1824;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* Custom cursor */
+.cursor{
+  width:10px;height:10px;
+  background:var(--accent);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform .1s,background .2s;
+  mix-blend-mode:difference;
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:1px solid var(--accent);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform .15s ease-out,width .2s,height .2s,opacity .2s;
+  opacity:.5;
+}
+
+/* Noise overlay */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1000;opacity:.4;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  padding:20px 48px;
+  display:flex;justify-content:space-between;align-items:center;
+  z-index:500;
+  background:linear-gradient(to bottom,rgba(8,12,16,.95) 0%,transparent 100%);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(30,45,61,.4);
+}
+.logo{
+  font-family:'Space Mono',monospace;
+  font-size:14px;color:var(--accent);
+  letter-spacing:.1em;
+}
+.nav-links{display:flex;gap:32px}
+.nav-links a{
+  font-family:'Space Mono',monospace;
+  font-size:12px;color:var(--muted);
+  text-decoration:none;
+  letter-spacing:.08em;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--accent)}
+
+/* HERO */
+#hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:120px 48px 80px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 50%,black 20%,transparent 100%);
+}
+.hero-glow{
+  position:absolute;
+  top:-200px;right:-200px;
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(0,212,255,.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;
+  bottom:-100px;left:-100px;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(123,97,255,.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-content{max-width:900px;position:relative;z-index:2}
+.hero-tag{
+  font-family:'Space Mono',monospace;
+  font-size:12px;color:var(--accent);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-tag::before{content:'';display:block;width:32px;height:1px;background:var(--accent)}
+.hero-name{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(36px,6vw,88px);
+  font-weight:800;
+  line-height:.95;
+  letter-spacing:-.03em;
+  margin-bottom:8px;
+}
+.hero-name .accent-word{
+  background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-role{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(18px,2.5vw,26px);
+  font-weight:400;
+  color:var(--muted);
+  margin-bottom:32px;
+  letter-spacing:-.01em;
+}
+.hero-desc{
+  font-size:16px;color:var(--muted);
+  line-height:1.7;max-width:560px;
+  margin-bottom:48px;
+}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{
+  padding:14px 28px;
+  background:var(--accent);
+  color:#000;
+  font-family:'Space Mono',monospace;
+  font-size:12px;font-weight:700;
+  letter-spacing:.08em;
+  text-decoration:none;
+  border:none;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,212,255,.3)}
+.btn-secondary{
+  padding:14px 28px;
+  background:transparent;
+  color:var(--text);
+  font-family:'Space Mono',monospace;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-decoration:none;
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition:border-color .2s,color .2s;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);
+}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{
+  display:flex;gap:48px;
+  margin-top:64px;
+  padding-top:40px;
+  border-top:1px solid var(--border);
+}
+.stat-num{
+  font-family:'Syne',sans-serif;
+  font-size:36px;font-weight:800;
+  color:var(--accent);
+}
+.stat-label{font-size:12px;color:var(--muted);margin-top:4px;font-family:'Space Mono',monospace}
+
+/* SECTIONS */
+section{padding:100px 48px;position:relative}
+.section-tag{
+  font-family:'Space Mono',monospace;
+  font-size:11px;color:var(--accent);
+  letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:12px;display:flex;align-items:center;gap:10px;
+}
+.section-tag::before{content:'';display:block;width:24px;height:1px;background:var(--accent)}
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(32px,4vw,48px);
+  font-weight:800;letter-spacing:-.03em;
+  margin-bottom:56px;line-height:1;
+}
+
+/* ABOUT */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about-text p{font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:20px}
+.about-text p strong{color:var(--text)}
+.about-details{display:flex;flex-direction:column;gap:16px}
+.detail-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;border-bottom:1px solid var(--border);
+}
+.detail-label{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.1em}
+.detail-val{font-size:14px;color:var(--text)}
+.available-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;
+  background:rgba(0,255,157,.08);
+  border:1px solid rgba(0,255,157,.2);
+  border-radius:100px;
+  font-family:'Space Mono',monospace;
+  font-size:11px;color:var(--accent3);
+  margin-top:24px;
+}
+.available-badge::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--accent3);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* SKILLS */
+#skills{background:var(--bg)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.skill-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:28px;
+  transition:border-color .2s,transform .2s;
+  position:relative;overflow:hidden;
+}
+.skill-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.skill-card:hover{border-color:rgba(0,212,255,.3);transform:translateY(-3px)}
+.skill-card:hover::before{transform:scaleX(1)}
+.skill-cat{
+  font-family:'Space Mono',monospace;
+  font-size:10px;color:var(--accent);
+  letter-spacing:.15em;text-transform:uppercase;
+  margin-bottom:16px;
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  padding:5px 12px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  font-size:12px;color:var(--muted);
+  transition:border-color .2s,color .2s;
+}
+.skill-card:hover .tag{border-color:rgba(0,212,255,.2);color:var(--text)}
+
+/* EXPERIENCE */
+#experience{background:var(--bg2)}
+.exp-list{display:flex;flex-direction:column;gap:0}
+.exp-item{
+  display:grid;grid-template-columns:200px 1fr;
+  gap:40px;
+  padding:40px 0;
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.exp-item::before{
+  content:'';position:absolute;
+  left:200px;top:0;bottom:0;
+  width:1px;background:var(--border);
+}
+.exp-left{}
+.exp-period{
+  font-family:'Space Mono',monospace;
+  font-size:11px;color:var(--accent);
+  letter-spacing:.08em;margin-bottom:8px;
+}
+.exp-company{font-size:13px;color:var(--muted)}
+.exp-badge{
+  display:inline-block;
+  margin-top:12px;
+  padding:4px 10px;
+  background:rgba(0,212,255,.08);
+  border:1px solid rgba(0,212,255,.15);
+  font-family:'Space Mono',monospace;
+  font-size:10px;color:var(--accent);
+}
+.exp-right{padding-left:40px}
+.exp-title{
+  font-family:'Syne',sans-serif;
+  font-size:22px;font-weight:700;
+  margin-bottom:6px;
+}
+.exp-domain{font-size:13px;color:var(--accent2);margin-bottom:20px}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:10px}
+.exp-bullets li{
+  font-size:14px;color:var(--muted);
+  line-height:1.6;padding-left:18px;position:relative;
+}
+.exp-bullets li::before{
+  content:'▸';position:absolute;left:0;
+  color:var(--accent);font-size:11px;top:2px;
+}
+.exp-bullets li strong{color:var(--text)}
+
+/* ACHIEVEMENTS */
+#achievements{background:var(--bg)}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.ach-card{
+  background:var(--card);border:1px solid var(--border);
+  padding:32px;position:relative;overflow:hidden;
+  transition:transform .2s,border-color .2s;
+}
+.ach-card:hover{transform:translateY(-4px);border-color:rgba(0,212,255,.3)}
+.ach-num{
+  font-family:'Syne',sans-serif;
+  font-size:48px;font-weight:800;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;margin-bottom:8px;
+}
+.ach-label{font-size:14px;color:var(--text);margin-bottom:6px;font-weight:500}
+.ach-desc{font-size:13px;color:var(--muted);line-height:1.6}
+.ach-card::after{
+  content:'';position:absolute;
+  bottom:-30px;right:-30px;
+  width:100px;height:100px;
+  background:radial-gradient(circle,rgba(0,212,255,.05),transparent);
+  border-radius:50%;
+}
+
+/* CONTACT */
+#contact{
+  background:var(--bg2);
+  text-align:center;
+}
+.contact-inner{max-width:600px;margin:0 auto}
+.contact-email{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(13px,2.5vw,28px);
+  font-weight:700;color:var(--accent);
+  text-decoration:none;
+  display:block;margin:32px 0;
+  transition:opacity .2s;
+  word-break:break-all;
+  overflow-wrap:anywhere;
+}
+.contact-email:hover{opacity:.7}
+.contact-links{display:flex;justify-content:center;gap:24px;margin-top:32px}
+.contact-links a{
+  font-family:'Space Mono',monospace;
+  font-size:12px;color:var(--muted);
+  text-decoration:none;
+  padding:10px 20px;
+  border:1px solid var(--border);
+  transition:border-color .2s,color .2s;
+}
+.contact-links a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* FOOTER */
+footer{
+  padding:24px 48px;
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-copy{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted)}
+
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  section{padding:80px 24px}
+  #hero{padding:100px 24px 60px}
+  .about-grid{grid-template-columns:1fr}
+  .exp-item{grid-template-columns:1fr;gap:12px}
+  .exp-item::before{display:none}
+  .exp-right{padding-left:0}
+  .hero-stats{gap:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="logo">CSB.DEV</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#achievements">Impact</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1 class="hero-name">
+      Sudharshan<br>
+      <span class="accent-word">Babu</span>
+    </h1>
+    <p class="hero-role">Python Backend Engineer</p>
+    <p class="hero-desc">
+      Building high-throughput APIs, microservices, and async event-driven systems
+      across healthcare and enterprise domains. Obsessed with performance, data integrity,
+      and systems that don't break under load.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">GET IN TOUCH</a>
+      <a href="#experience" class="btn-secondary">VIEW WORK</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">3+</div><div class="stat-label">Years exp.</div></div>
+      <div><div class="stat-num">40%</div><div class="stat-label">Query improvement</div></div>
+      <div><div class="stat-num">60%</div><div class="stat-label">p95 latency cut</div></div>
+      <div><div class="stat-num">2</div><div class="stat-label">Production domains</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">About</div>
+  <h2 class="section-title">Who I am</h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm a <strong>Python backend engineer</strong> based in Bangalore with 3+ years of experience designing and shipping production-grade systems in healthcare and enterprise ERP domains.</p>
+      <p>My work sits at the intersection of <strong>system design and execution</strong> — I care deeply about how the architecture decision I make today affects the team's ability to ship six months from now.</p>
+      <p>I've spent the last few years mastering <strong>async event-driven architecture</strong>, microservices patterns, and database performance — the unglamorous but critical work that makes user-facing products feel fast and reliable.</p>
+      <div class="available-badge">Open to new opportunities</div>
+    </div>
+    <div class="about-details">
+      <div class="detail-row">
+        <span class="detail-label">Location</span>
+        <span class="detail-val">Bangalore, India</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Experience</span>
+        <span class="detail-val">3+ Years</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Domains</span>
+        <span class="detail-val">Healthcare · Enterprise ERP</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Primary Stack</span>
+        <span class="detail-val">Python · Django · FastAPI</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Education</span>
+        <span class="detail-val">B.Tech CSE · JNTU Anantapur</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Email</span>
+        <span class="detail-val">sudharshanbabuchalavadi@gmail.com</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">Skills</div>
+  <h2 class="section-title">Tech stack</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-cat">Languages & Frameworks</div>
+      <div class="skill-tags">
+        <span class="tag">Python 3.x</span><span class="tag">Django</span>
+        <span class="tag">FastAPI</span><span class="tag">DRF</span><span class="tag">Flask</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Databases</div>
+      <div class="skill-tags">
+        <span class="tag">PostgreSQL</span><span class="tag">MySQL</span>
+        <span class="tag">Redis</span><span class="tag">Query Optimisation</span>
+        <span class="tag">Schema Design</span><span class="tag">Indexing</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Messaging & Async</div>
+      <div class="skill-tags">
+        <span class="tag">RabbitMQ</span><span class="tag">Celery</span>
+        <span class="tag">AWS Lambda</span><span class="tag">Event-Driven</span>
+        <span class="tag">DLQ</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Cloud & DevOps</div>
+      <div class="skill-tags">
+        <span class="tag">AWS EC2</span><span class="tag">AWS S3</span>
+        <span class="tag">Docker</span><span class="tag">GitHub Actions</span>
+        <span class="tag">CI/CD</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">System Design & Practices</div>
+      <div class="skill-tags">
+        <span class="tag">Microservices</span><span class="tag">RBAC</span>
+        <span class="tag">JWT/OAuth2</span><span class="tag">OpenAPI</span>
+        <span class="tag">pytest</span><span class="tag">Agile</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Data Processing</div>
+      <div class="skill-tags">
+        <span class="tag">Pandas</span><span class="tag">NumPy</span>
+        <span class="tag">Async Pipelines</span><span class="tag">ETL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">Experience</div>
+  <h2 class="section-title">Where I've worked</h2>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <div class="exp-period">Sep 2025 — Present</div>
+        <div class="exp-company">CitiusTech Healthcare</div>
+        <div class="exp-badge">Current</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-title">Application Developer — Python Backend</div>
+        <div class="exp-domain">Healthcare Information System (HCIS) · EMR · Billing · Pharmacy</div>
+        <ul class="exp-bullets">
+          <li>Delivered REST APIs across EMR, billing, and pharmacy microservices; cut average response time by <strong>25%</strong> through PostgreSQL query-plan analysis and selective eager-loading.</li>
+          <li>Implemented <strong>Redis-based caching</strong> for patient records and session data, reducing repetitive DB hits by ~40% under concurrent hospital traffic.</li>
+          <li>Designed async RabbitMQ + AWS Lambda + S3 pipeline for PDF report generation, reducing p95 latency by <strong>~60%</strong> and eliminating timeout errors under peak load.</li>
+          <li>Built transaction-safe billing module with <strong>database-level locks + idempotency keys</strong>, preventing race-condition duplicate charges in high-concurrency financial operations.</li>
+          <li>Implemented RBAC across 5 role types and 3 clinical departments with JWT auth; enforced at middleware level so business logic stays permission-agnostic.</li>
+          <li>Authored OpenAPI/Swagger specs enabling parallel frontend development and reducing API integration bugs across sprint releases.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <div class="exp-period">Jan 2023 — Sep 2025</div>
+        <div class="exp-company">Quess Corp</div>
+        <div class="exp-badge">2.7 yrs</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-title">Python Developer — Backend</div>
+        <div class="exp-domain">Enterprise ERP Platform · Inventory & Procurement</div>
+        <ul class="exp-bullets">
+          <li>Architected backend as independently deployable microservices — inventory, procurement, and reporting decoupled into separate Django services communicating via <strong>RabbitMQ</strong>.</li>
+          <li>Redesigned 6 high-traffic MySQL tables with composite indexes, eliminated 3 N+1 query chains — <strong>30–40% faster execution</strong> on 5M+ row datasets, zero downtime.</li>
+          <li>Built real-time inventory tracking handling <strong>10k+ SKU updates/day</strong> across 4 business units, replacing nightly-batch and enabling same-day procurement decisions.</li>
+          <li>Automated 5-step procurement workflow (PR → PO → GRN) via Django signals + RabbitMQ — cycle time from <strong>3 days to under 6 hours</strong>.</li>
+          <li>Engineered Pandas/NumPy pipelines processing <strong>500k+ rows per run</strong> for 5 daily reports, runtime consistently under 90 seconds.</li>
+          <li>Containerised Django microservices with Docker, standardised EC2 deployment — reduced release failures by <strong>~70%</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-tag">Impact</div>
+  <h2 class="section-title">By the numbers</h2>
+  <div class="ach-grid">
+    <div class="ach-card reveal">
+      <div class="ach-num">~60%</div>
+      <div class="ach-label">p95 Latency Reduction</div>
+      <div class="ach-desc">RabbitMQ + Lambda async pipeline replaced synchronous PDF report generation, eliminating peak-load timeouts at CitiusTech.</div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-num">40%</div>
+      <div class="ach-label">Query Performance Boost</div>
+      <div class="ach-desc">Schema redesign, composite indexing, and N+1 elimination on 5M+ row MySQL datasets — zero migration downtime.</div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-num">6hrs</div>
+      <div class="ach-label">Procurement Cycle (was 3 days)</div>
+      <div class="ach-desc">Automated 5-step approval workflow using Django signals and RabbitMQ consumers. Eliminated manual email handoffs entirely.</div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-num">~40%</div>
+      <div class="ach-label">DB Load Reduction</div>
+      <div class="ach-desc">Redis cache-aside for patient records and session data in a high-concurrency healthcare platform with 30-min TTL strategy.</div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-num">75%+</div>
+      <div class="ach-label">Test Coverage — Billing</div>
+      <div class="ach-desc">Pytest regression suite on billing workflows caught 3 critical edge-case bugs before a major EMR feature release.</div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-num">~70%</div>
+      <div class="ach-label">Deployment Failures Cut</div>
+      <div class="ach-desc">Dockerised microservices with standardised AWS EC2 scripts eliminated environment-mismatch release failures across 3 services.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Contact</div>
+  <h2 class="section-title">Let's work together</h2>
+  <div class="contact-inner reveal">
+    <p style="color:var(--muted);font-size:16px;line-height:1.7">
+      Currently open to backend engineering roles at product companies.<br>
+      Particularly interested in high-scale systems, healthcare tech, and fintech.
+    </p>
+    <a href="mailto:sudharshanbabuchalavadi@gmail.com" class="contact-email">
+      sudharshanbabuchalavadi@gmail.com
+    </a>
+    <div class="contact-links">
+      <a href="tel:+916366855770">+91 63668 55770</a>
+      <a href="https://www.linkedin.com/in/sudharshan-chalavadi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/sudharshanbabuchalavadi" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2026 Chalavadi Sudharshan Babu — Python Backend Engineer</div>
+  <div class="footer-copy">Bangalore, India</div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+// Scroll reveal
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*80);
+    }
+  });
+},{threshold:0.1});
+reveals.forEach(r=>obs.observe(r));
+
+// Stat counter animation
+function animateCounters(){
+  document.querySelectorAll('.stat-num').forEach(el=>{
+    const text=el.textContent;
+    const num=parseFloat(text);
+    if(isNaN(num))return;
+    const suffix=text.replace(num,'');
+    let start=0;const dur=1200;const step=16;
+    const inc=num/(dur/step);
+    const t=setInterval(()=>{
+      start=Math.min(start+inc,num);
+      el.textContent=(Number.isInteger(num)?Math.floor(start):start.toFixed(1))+suffix;
+      if(start>=num)clearInterval(t);
+    },step);
+  });
+}
+const heroObs=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting)animateCounters();
+},{threshold:0.5});
+heroObs.observe(document.querySelector('.hero-stats'));
+</script>
+</body>
+</html>
